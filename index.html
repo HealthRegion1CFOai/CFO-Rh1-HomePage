@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>งานบริหารการเงินการคลัง เขตสุขภาพที่ 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #0f4c81 0%, #1976d2 60%, #42a5f5 100%);
+      color: #fff;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .header-logo {
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem;
+      flex-shrink: 0;
+      border: 3px solid rgba(255,255,255,0.35);
+    }
+    .header-text h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+    }
+    .header-text p {
+      margin-top: 6px;
+      font-size: 1rem;
+      font-weight: 300;
+      opacity: 0.85;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── NAV BAR ─────────────────────────────────────────────── */
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .navbar-inner span {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      padding: 14px 6px;
+    }
+    .nav-link {
+      color: #0f4c81;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 14px 14px;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-link:hover { border-bottom-color: #1976d2; color: #1976d2; }
+
+    /* ─── MAIN ────────────────────────────────────────────────── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    /* ─── CARDS GRID ─────────────────────────────────────────── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s, box-shadow 0.22s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e8edf2;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    }
+
+    .card-top {
+      padding: 28px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+    }
+    .card-icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+    .card-body h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .card-body p {
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border-top: 1px solid #f1f5f9;
+    }
+    .card-footer .arrow {
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+    .card:hover .card-footer .arrow { transform: translateX(5px); }
+
+    /* colour themes */
+    .theme-blue   .card-icon { background: #dbeafe; color: #1d4ed8; }
+    .theme-blue   .card-footer { color: #1d4ed8; background: #f0f7ff; }
+
+    .theme-green  .card-icon { background: #dcfce7; color: #16a34a; }
+    .theme-green  .card-footer { color: #16a34a; background: #f0fdf4; }
+
+    .theme-purple .card-icon { background: #ede9fe; color: #7c3aed; }
+    .theme-purple .card-footer { color: #7c3aed; background: #faf5ff; }
+
+    .theme-orange .card-icon { background: #ffedd5; color: #ea580c; }
+    .theme-orange .card-footer { color: #ea580c; background: #fff7ed; }
+
+    /* ─── STATS ROW ────────────────────────────────────────────── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e8edf2;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .stat-icon {
+      font-size: 1.6rem;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .stat-info small {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .stat-info strong {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      background: #0f4c81;
+      color: rgba(255,255,255,0.75);
+      text-align: center;
+      padding: 20px 24px;
+      font-size: 0.82rem;
+    }
+    footer strong { color: #fff; }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .header-inner { flex-direction: column; text-align: center; }
+      .header-text h1 { font-size: 1.25rem; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <div class="header-inner">
+    <div class="header-logo">🏥</div>
+    <div class="header-text">
+      <h1>งานบริหารการเงินการคลัง<br>เขตสุขภาพที่ 1</h1>
+      <p>ศูนย์รวมข้อมูลและ Dashboard การบริหารการเงินการคลัง</p>
+      <span class="badge">Health Region 1 · Finance &amp; Fiscal Management</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <span>🔗 ลิงก์ด่วน:</span>
+    <a class="nav-link" href="http://tracker.rh1.go.th/" target="_blank">To Do List</a>
+    <a class="nav-link" href="https://pitaknan.github.io/Rh1-TPS-V.3/" target="_blank">TPS Score</a>
+    <a class="nav-link" href="https://pitaknan.github.io/Planfin-Rh1/" target="_blank">Planfin</a>
+    <a class="nav-link" href="https://pitaknan.github.io/Rh1-Budget/" target="_blank">Budget</a>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#dbeafe;">📋</div>
+      <div class="stat-info">
+        <small>จำนวน Dashboard</small>
+        <strong>4 ระบบ</strong>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#dcfce7;">🏥</div>
+      <div class="stat-info">
+        <small>เขตสุขภาพ</small>
+        <strong>เขตที่ 1 (ภาคเหนือ)</strong>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#ffedd5;">📅</div>
+      <div class="stat-info">
+        <small>ปีงบประมาณ</small>
+        <strong>2569</strong>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#ede9fe;">⚙️</div>
+      <div class="stat-info">
+        <small>สถานะระบบ</small>
+        <strong>ใช้งานได้ปกติ</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Dashboards -->
+  <p class="section-title">📊 Dashboard หลัก</p>
+
+  <div class="cards">
+
+    <!-- Card 1: To Do List -->
+    <a class="card theme-blue" href="http://tracker.rh1.go.th/" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">📝</div>
+        <div class="card-body">
+          <h2>To Do List</h2>
+          <p>ระบบติดตามและบันทึกรายการงานของกลุ่มงานบริหารการเงินการคลัง เขตสุขภาพที่ 1</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>tracker.rh1.go.th</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Card 2: TPS Score -->
+    <a class="card theme-green" href="https://pitaknan.github.io/Rh1-TPS-V.3/" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">📈</div>
+        <div class="card-body">
+          <h2>TPS Score Rh1</h2>
+          <p>Dashboard แสดงผลคะแนน TPS (Team Performance Score) ของหน่วยงานในเขตสุขภาพที่ 1</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Rh1-TPS-V.3</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Card 3: Planfin -->
+    <a class="card theme-purple" href="https://pitaknan.github.io/Planfin-Rh1/" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">🗂️</div>
+        <div class="card-body">
+          <h2>Planfin Rh1</h2>
+          <p>ระบบแผนการเงิน (Planfin) สำหรับติดตามการวางแผนและการใช้จ่ายงบประมาณเขตสุขภาพที่ 1</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Planfin-Rh1</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Card 4: Budget -->
+    <a class="card theme-orange" href="https://pitaknan.github.io/Rh1-Budget/" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">💰</div>
+        <div class="card-body">
+          <h2>Rh1 Budget</h2>
+          <p>Dashboard งบประมาณ ติดตามการจัดสรรและการใช้จ่ายงบประมาณ ของเขตสุขภาพที่ 1</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Rh1-Budget</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <strong>งานบริหารการเงินการคลัง เขตสุขภาพที่ 1</strong> &nbsp;|&nbsp;
+  Health Region 1 · Finance &amp; Fiscal Management &nbsp;|&nbsp;
+  ปีงบประมาณ 2569
+</footer>
+
+</body>
+</html>
