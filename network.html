@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard เครือข่าย (ทีม รพ.สองแคว) — เขตสุขภาพที่ 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: #0b1220;
+      min-height: 100vh;
+      color: #e5e9f2;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #0f4c81 0%, #1976d2 60%, #42a5f5 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      min-height: 32px;
+    }
+    .back-link:hover { color: #fff; }
+    .header-inner h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+    .header-inner p { margin-top: 6px; font-size: 0.95rem; opacity: 0.85; font-weight: 300; }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* ─── ปุ่มลิงก์เครือข่าย ─────────────────────────────────── */
+    .ext-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .ext-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border: none;
+      border-radius: 18px;
+      padding: 26px 24px 20px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ext-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.3) 45%, transparent 60%);
+      transform: translateX(-130%);
+      transition: transform 0.65s ease;
+      z-index: 1;
+    }
+    .ext-btn:hover::before { transform: translateX(130%); }
+    .ext-btn:hover { transform: translateY(-7px) scale(1.02); box-shadow: 0 20px 38px rgba(0,0,0,0.45); }
+    .ext-btn:active { transform: translateY(-2px) scale(0.98); }
+    .ext-btn .icon {
+      font-size: 2.1rem; position: relative; z-index: 2;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+    .ext-btn .label { font-size: 1.1rem; font-weight: 700; position: relative; z-index: 2; line-height: 1.3; }
+    .ext-btn .desc { font-size: 0.83rem; opacity: 0.92; line-height: 1.55; position: relative; z-index: 2; }
+    .ext-btn .src {
+      margin-top: auto; padding-top: 12px; font-size: 0.74rem; font-weight: 600; opacity: 0.88;
+      position: relative; z-index: 2; display: flex; align-items: center; gap: 5px; letter-spacing: 0.02em;
+    }
+    .ext-btn .src .arrow { transition: transform 0.25s ease; }
+    .ext-btn:hover .src .arrow { transform: translateX(5px); }
+
+    .ext-btn.g1 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .ext-btn.g2 { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+    .ext-btn.g3 { background: linear-gradient(135deg, #6366f1, #06b6d4); }
+    .ext-btn.g4 { background: linear-gradient(135deg, #0f766e, #22c55e); }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      transform: scale(0);
+      animation: rippleAnim 0.6s ease-out;
+      pointer-events: none;
+      z-index: 3;
+    }
+    @keyframes rippleAnim { to { transform: scale(2.8); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ext-btn, .ext-btn::before, .src .arrow { transition: none !important; }
+      .ripple { animation: none !important; display: none; }
+    }
+
+    .credit {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: #8b96ab;
+      text-align: center;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      background: #050a14;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 20px 24px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="back-link" href="index.html">← กลับหน้าแรก</a>
+    <h1>🌐 Dashboard เครือข่าย (ทีม รพ.สองแคว)</h1>
+    <p>รวม Dashboard เปรียบเทียบรายโรงพยาบาลที่จัดทำโดย นพ.กุลพล (ผอ.รพ.สองแคว) ไว้ในที่เดียว</p>
+  </div>
+</header>
+
+<main>
+  <div class="ext-buttons">
+
+    <a class="ext-btn g1" href="https://drkulapol.github.io/quickmethod/dashboard.html" target="_blank">
+      <span class="icon">💵</span>
+      <span class="label">รายรับ-รายจ่าย รายโรงพยาบาล</span>
+      <span class="desc">เปรียบเทียบรายรับ-รายจ่ายเงินบำรุงของแต่ละโรงพยาบาล ดูแนวโน้มและจัดอันดับหน่วยงานได้รวดเร็ว</span>
+      <span class="src">quickmethod · drkulapol <span class="arrow">→</span></span>
+    </a>
+
+    <a class="ext-btn g2" href="https://drkulapol.github.io/mishos-rh1/" target="_blank">
+      <span class="icon">🧾</span>
+      <span class="label">ผลงาน Claim MISHOS</span>
+      <span class="desc">เปรียบเทียบผลงานการส่งเคลม MISHOS รายโรงพยาบาล ติดตามความครบถ้วนและความเร็วในการเบิกจ่ายสิทธิ</span>
+      <span class="src">mishos-rh1 <span class="arrow">→</span></span>
+    </a>
+
+    <a class="ext-btn g3" href="https://cmi-rh1.github.io/cmi-rh1/" target="_blank">
+      <span class="icon">📊</span>
+      <span class="label">เปรียบเทียบ CMI</span>
+      <span class="desc">เปรียบเทียบค่า CMI (Case Mix Index) รายโรงพยาบาล ใช้ประเมินความซับซ้อนของเคสและศักยภาพการให้บริการ</span>
+      <span class="src">cmi-rh1 <span class="arrow">→</span></span>
+    </a>
+
+    <a class="ext-btn g4" href="https://drkulapol.github.io/planfin-analysis/" target="_blank">
+      <span class="icon">🔄</span>
+      <span class="label">Planfin &amp; MOC</span>
+      <span class="desc">เปรียบเทียบแผนการเงิน (Planfin) และผลการดำเนินงานตาม MOC (Model of Care) รายโรงพยาบาล</span>
+      <span class="src">planfin-analysis <span class="arrow">→</span></span>
+    </a>
+
+  </div>
+
+  <p class="credit">ลิงก์เปิดในแท็บใหม่ — ข้อมูลและการพัฒนาโดยทีม รพ.สองแคว ไม่ใช่ส่วนหนึ่งของระบบ CFO เขตสุขภาพที่ 1</p>
+</main>
+
+<footer>
+  งานบริหารการเงินการคลัง เขตสุขภาพที่ 1 &nbsp;|&nbsp; ปีงบประมาณ 2569
+</footer>
+
+<script>
+  function spawnRipple(e) {
+    var btn = e.currentTarget;
+    var rect = btn.getBoundingClientRect();
+    var size = Math.max(rect.width, rect.height);
+    var ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    btn.appendChild(ripple);
+    ripple.addEventListener('animationend', function () { ripple.remove(); });
+  }
+  document.querySelectorAll('.ext-btn').forEach(function (btn) {
+    btn.addEventListener('click', spawnRipple);
+  });
+</script>
+</body>
+</html>
